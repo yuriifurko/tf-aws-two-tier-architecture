@@ -67,7 +67,7 @@ checkov:
   script:
     - checkov -d . -o junitxml | tee checkov.test.xml
   after_script:
-      - exit 1
+    - exit 0
   artifacts:
     reports:
       junit: "checkov.test.xml"

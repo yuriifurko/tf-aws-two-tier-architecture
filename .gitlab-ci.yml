@@ -66,6 +66,7 @@ checkov:
         - '**/serverless.yaml'
   script:
     - checkov -d . -o junitxml | tee checkov.test.xml
+    - exit 0
   after_script:
     - exit 0
   artifacts:

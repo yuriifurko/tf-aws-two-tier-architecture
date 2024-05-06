@@ -4,6 +4,15 @@ stages:
   - plan
   - build
 
+.dependencies_cache:
+  cache:
+    # https://docs.gitlab.com/ee/ci/caching/#share-caches-between-jobs-in-the-same-branch
+    key: "$CI_JOB_STAGE-$CI_COMMIT_REF_SLUG"
+    paths:
+      - "${CI_PROJECT_DIR}/.terraform/modules"
+      - "${CI_PROJECT_DIR}/.terraform/providers"
+    policy: pull-push
+
 .aws_auth: &aws_auth
   - echo "role - ${MASTER_IODC_ROLE_ARN}"
   - >
@@ -93,9 +102,12 @@ plan:
   image:
     name: docker.io/yuriyf/aws-terraform:1.0.1
     entrypoint: [""]
-  extends:
-    - .auth_before_script
   script:
     - echo "Error Failed to download module. Need to add SSH"
     #- terraform init --upgrade -migrate-state
     #- terraform validate
+  extends:
+    - .auth_before_script
+    - .dependencies_cache
+  cache:
+    policy: push

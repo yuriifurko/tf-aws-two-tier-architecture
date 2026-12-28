@@ -96,7 +96,7 @@ jobs:
       - name: Configure aws profile and ssh key
         id: aws_profile
         run: |
-          ssh-keyscan bitbucket.org >> ~/.ssh/known_hosts
+          ssh-keyscan ssh.bitbucket.org >> ~/.ssh/known_hosts
 
           aws configure set aws_access_key_id ${{ steps.master_iodc_creds.outputs.aws-access-key-id }} --profile mng-administrator-access
           aws configure set aws_secret_access_key ${{ steps.master_iodc_creds.outputs.aws-secret-access-key }} --profile mng-administrator-access

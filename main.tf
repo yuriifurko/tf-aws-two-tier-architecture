@@ -1,9 +1,9 @@
 module "data" {
-  source = "git::ssh://yurii-furko@bitbucket.org/yuriyfRnD/tf-aws-data-sources.git?ref=v1.0.0"
+  source = "git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-data-sources.git?ref=v1.0.0"
 }
 
 module "vpc" {
-  source = "git::ssh://yurii-furko@bitbucket.org/yuriyfRnD/tf-aws-vpc-network.git?ref=v1.0.1"
+  source = "git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-vpc-network.git?ref=v1.0.1"
 
   project_name = local.project_name
   environment  = local.environment
@@ -24,7 +24,7 @@ module "vpc" {
 }
 
 module "alb" {
-  source = "git::ssh://yurii-furko@bitbucket.org/yuriyfRnD/tf-aws-load-balancer.git?ref=v1.0.0"
+  source = "git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-load-balancer.git?ref=v1.0.0"
 
   project_name = local.project_name
   environment  = local.environment
@@ -64,7 +64,7 @@ module "alb" {
 }
 
 module "frontent_security_group" {
-  source = "git::ssh://yurii-furko@bitbucket.org/yuriyfRnD/tf-aws-security-group.git?ref=v1.0.0"
+  source = "git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-security-group.git?ref=v1.0.0"
 
   project_name = local.project_name
   environment  = local.environment
@@ -100,7 +100,7 @@ module "frontent_security_group" {
 }
 
 module "ec2" {
-  source = "git::ssh://yurii-furko@bitbucket.org/yuriyfRnD/tf-aws-ec2-service.git?ref=v1.0.0"
+  source = "git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-ec2-service.git?ref=v1.0.0"
 
   project_name = local.project_name
   environment  = local.environment
@@ -142,7 +142,7 @@ module "ec2" {
 }
 
 module "route53" {
-  source = "git::ssh://yurii-furko@bitbucket.org/yuriyfRnD/tf-aws-route53-records.git?ref=v1.0.0"
+  source = "git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-route53-records.git?ref=v1.0.0"
 
   route53_domain_name = data.aws_route53_zone.main.name
 

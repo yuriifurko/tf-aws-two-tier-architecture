@@ -30,8 +30,8 @@
   <text x="766" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#e65100">DNS</text>
   <text x="766" y="150" text-anchor="middle" font-size="12" fill="#263238">Route53 record</text>
   <text x="766" y="168" text-anchor="middle" font-size="12" fill="#263238">awsworkshop.org</text>
-  <rect x="711" y="192" width="110" height="22" rx="11" fill="#ef8f00"/>
-  <text x="766" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">B-01</text>
+  <rect x="711" y="192" width="110" height="22" rx="11" fill="#78909c"/>
+  <text x="766" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Not deployed</text>
   <rect x="888" y="104" width="188" height="120" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
   <text x="982" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#2e7d32">CI</text>
   <text x="982" y="150" text-anchor="middle" font-size="12" fill="#263238">Bitbucket, GitHub</text>

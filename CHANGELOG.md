@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-28
+## [1.1.0] - 2026-12-28
 
 ### Added
 * Shared repository standard: `CLAUDE.md`, `CHANGELOG.md`, `docs/ROADMAP.md`, `environment/dev/README.md`, `scripts/validate.sh`, `.tflint.hcl`, diagrams in `docs/images/`.
@@ -30,3 +30,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Security
 * Account ID out of the code: `backend.hcl` + `terraform.tfvars` (git-ignored), `*.example` templates.
+
+## [1.0.0] - 2023-12-09
+
+### Added
+* First version (Bitbucket tag `v1.0.0`).

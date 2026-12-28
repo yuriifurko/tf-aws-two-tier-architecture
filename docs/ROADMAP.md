@@ -102,7 +102,7 @@ Updated: 2026-12-28
 
 | ID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Item | Date | Commit / tag |
 |---|---|---|---|
-| — | Repository follows the shared standard (`~/Documents/Cloud/CLAUDE.md`) | 2026-12-28 | `eb6469d` (v1.0.0) |
-| B-01 | Zone `dev.awsworkshop.info` does not exist → `dev.awsworkshop.org`; `plan` passes (41 to add) | 2026-12-28 | `eb6469d` (v1.0.0) |
-| Q-03 | Domain: `dev.awsworkshop.org` (owner), `.info` no longer used | 2026-12-28 | `eb6469d` (v1.0.0) |
+| — | Repository follows the shared standard (`~/Documents/Cloud/CLAUDE.md`) | 2026-12-28 | `eb6469d` (v1.1.0) |
+| B-01 | Zone `dev.awsworkshop.info` does not exist → `dev.awsworkshop.org`; `plan` passes (41 to add) | 2026-12-28 | `eb6469d` (v1.1.0) |
+| Q-03 | Domain: `dev.awsworkshop.org` (owner), `.info` no longer used | 2026-12-28 | `eb6469d` (v1.1.0) |
 | — | Module host `ssh.bitbucket.org`, GitHub pipeline green, 27 lost commits restored | 2026-12-28 | `4d6dfe6` |

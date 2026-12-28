@@ -5,12 +5,9 @@ locals {
   project_name = "two-tier-arch"
   environment  = "dev"
 
-  account_mapping = {
-    mng  = 000000000000
-    dev  = 111111111111
-    qa   = 222222222222
-    prod = 333333333333
-  }
+  domain_name = "dev.awsworkshop.org"
+  site_name   = "two-tier"
+  site_domain = "${local.site_name}.${local.domain_name}"
 
   tags = {
     Name        = local.project_name

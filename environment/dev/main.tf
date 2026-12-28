@@ -33,7 +33,7 @@ module "alb" {
 
   load_balancer_type = "application"
   ssl_policy         = "ELBSecurityPolicy-TLS-1-2-2017-01"
-  certificate_arn    = "arn:aws:acm:us-east-1:${lookup(local.account_mapping, local.environment)}:certificate/715ffc27-2870-4ac7-843b-826819fb6d31"
+  certificate_arn    = aws_acm_certificate_validation.this.certificate_arn
 
   load_balancer_is_internal  = false
   enable_deletion_protection = false
@@ -150,7 +150,7 @@ module "route53" {
 
   route53_domain_records = {
     "two-tier" = {
-      name   = "two-tier"
+      name   = local.site_name
       type   = upper("cname")
       ttl    = 300
       record = module.alb.lb_dns_name

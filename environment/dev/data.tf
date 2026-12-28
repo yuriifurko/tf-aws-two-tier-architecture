@@ -3,7 +3,7 @@ data "aws_availability_zones" "available" {
 }
 
 data "aws_route53_zone" "main" {
-  name = "dev.awsworkshop.info"
+  name = local.domain_name
 }
 
 data "http" "myip" {

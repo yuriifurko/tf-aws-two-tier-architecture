@@ -1,37 +1,79 @@
+# CI: syntax and security checks only, no cloud access, never deploys.
+# The same checks locally: scripts/validate.sh
+definitions:
+  caches:
+    trivy: ~/.cache/trivy
+
+  scripts:
+    # Host keys of ssh.bitbucket.org: modules are private repositories
+    - &bitbucket-known-hosts >-
+      mkdir -p ~/.ssh &&
+      wget -qO- https://bitbucket.org/site/ssh | grep '^ssh\.bitbucket\.org ' >> ~/.ssh/known_hosts
+
+  steps:
+    - step: &terraform-validate
+        name: Terraform validate (dev)
+        image: hashicorp/terraform:1.17.2@sha256:6e9c1e647c31a960dc9b59e13272f9111d90010c10b717f77ffb324767660475
+        script:
+          - *bitbucket-known-hosts
+          # -backend=false: no AWS credentials in CI, the S3 state is not needed for validate
+          - terraform -chdir=environment/dev init -backend=false -input=false
+          - terraform -chdir=environment/dev validate
+        artifacts:
+          # downloaded modules, scanned by Trivy
+          - environment/dev/.terraform/modules/**
+
+    - step: &terraform-fmt
+        name: Terraform fmt
+        image: hashicorp/terraform:1.17.2@sha256:6e9c1e647c31a960dc9b59e13272f9111d90010c10b717f77ffb324767660475
+        script:
+          - terraform fmt -recursive -check -diff
+
+    - step: &tflint
+        name: TFLint (must stay at 0 issues)
+        image: ghcr.io/terraform-linters/tflint:v0.66.0@sha256:65b9944a9274c4989492c1d79998c2801664bf8a55fddb4bd3a9e6d73a006ddc
+        script:
+          - tflint --chdir=environment/dev --config "$(pwd)/.tflint.hcl"
+
+    - step: &secrets
+        name: Secrets scan
+        script:
+          - pipe: atlassian/git-secrets-scan:0.5.1
+
+    - step: &trivy
+        name: Trivy (secrets + misconfigurations)
+        image: aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c
+        caches:
+          - trivy
+        script:
+          - trivy fs --scanners secret --exit-code 1 --skip-dirs environment/dev/.terraform .
+          # report HIGH / CRITICAL, fail on CRITICAL
+          - trivy config --severity HIGH,CRITICAL --exit-code 0 environment/dev
+          - trivy config --severity CRITICAL --exit-code 1 environment/dev
+
 pipelines:
   default:
-    - parallel:
-        - step:
-            name: Validate
-            image: hashicorp/terraform:1.17.2@sha256:6e9c1e647c31a960dc9b59e13272f9111d90010c10b717f77ffb324767660475
-            script:
-               - terraform fmt -recursive -check
-
-        - step:
-            name: Validate
-            image: ubuntu:jammy-20240227
-            trigger: manual
-            script:
-               - wget "https://github.com/terraform-linters/tflint/releases/latest/download/tflint_linux_amd64.zip" -O tflint.zip
-               - unzip tflint.zip && mv tflint /usr/local/bin/ && tflint --version
-               - tflint --recursive --config "$(pwd)/.tflint.hcl"
-
-        - step:
-            name: Security Scan
-            script:
-              - pipe: atlassian/git-secrets-scan:0.5.1
+    - parallel: &checks
+        - step: *terraform-validate
+        - step: *terraform-fmt
+        - step: *tflint
+        - step: *secrets
+    - step: *trivy
 
   branches:
     '{master,develop}':
+      - parallel: *checks
+      - step: *trivy
+
       - step:
           name: Run Infracost on default branch and update Infracost Cloud
           image: infracost/infracost:ci-0.10
           script:
           # Host keys of ssh.bitbucket.org: modules are private repositories
-          - mkdir -p ~/.ssh && wget -qO- https://bitbucket.org/site/ssh | grep '^ssh\.bitbucket\.org ' >> ~/.ssh/known_hosts
+          - *bitbucket-known-hosts
           - |
             infracost breakdown \
-              --path=. \
+              --path=environment/dev \
               --format=json \
               --out-file=/tmp/infracost.json
 
@@ -67,21 +109,3 @@ pipelines:
           trigger: manual
           script:
             - checkov -d .
-
-      - step:
-          name: Validate
-          image: hashicorp/terraform:1.17.2@sha256:6e9c1e647c31a960dc9b59e13272f9111d90010c10b717f77ffb324767660475
-          trigger: manual
-          script:
-            - mkdir -p ~/.ssh && wget -qO- https://bitbucket.org/site/ssh | grep '^ssh\.bitbucket\.org ' >> ~/.ssh/known_hosts
-            - terraform init -upgrade -backend=false -input=false && terraform validate
-
-      - step:
-          name: Deploy to Production
-          deployment: Production
-          image: hashicorp/terraform:1.17.2@sha256:6e9c1e647c31a960dc9b59e13272f9111d90010c10b717f77ffb324767660475
-          trigger: manual
-          script:
-            - terraform init
-            - terraform plan
-          # - terraform apply -auto-approve

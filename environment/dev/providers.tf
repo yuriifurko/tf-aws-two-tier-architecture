@@ -6,7 +6,7 @@ provider "aws" {
   skip_requesting_account_id  = true
 
   assume_role {
-    role_arn = "arn:aws:iam::${lookup(local.account_mapping, local.environment)}:role/terraform-execution-full-access"
+    role_arn = "arn:aws:iam::${var.account_id}:role/terraform-execution-full-access"
   }
 }
 

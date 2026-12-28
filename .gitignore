@@ -9,4 +9,13 @@
 *.tfvars
 **/.terraform.lock.hcl
 
+# account IDs: templates are the *.example files
+backend.hcl
+
+# saved plans
+tfplan
+
+.claude/
+.DS_Store
+
 infracost-base.html

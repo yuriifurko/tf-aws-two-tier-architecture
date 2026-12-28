@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#455a64"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="360" fill="#ffffff"/>
+  <text x="550" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Deployment flow of environment/dev</text>
+  <text x="550" y="58" text-anchor="middle" font-size="14" fill="#455a64">The owner applies from a workstation; CI never deploys</text>
+  <text x="24" y="92" font-size="13" font-weight="700" fill="#455a64">DEPLOYMENT, STEP BY STEP</text>
+  <rect x="24" y="104" width="188" height="110" rx="10" fill="#f5f5f5" stroke="#78909c" stroke-width="2"/>
+  <text x="118" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#37474f">1. Local files</text>
+  <text x="118" y="150" text-anchor="middle" font-size="12" fill="#263238">backend.hcl</text>
+  <text x="118" y="168" text-anchor="middle" font-size="12" fill="#263238">terraform.tfvars</text>
+  <text x="118" y="202" text-anchor="middle" font-size="11" fill="#607d8b">Owner</text>
+  <line x1="214" y1="159" x2="236" y2="159" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="240" y="104" width="188" height="110" rx="10" fill="#e1f5fe" stroke="#0277bd" stroke-width="2"/>
+  <text x="334" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#0277bd">2. Init</text>
+  <text x="334" y="150" text-anchor="middle" font-size="12" fill="#263238">modules over SSH</text>
+  <text x="334" y="168" text-anchor="middle" font-size="12" fill="#263238">state in S3 (dev)</text>
+  <text x="334" y="202" text-anchor="middle" font-size="11" fill="#607d8b">Owner</text>
+  <line x1="430" y1="159" x2="452" y2="159" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="456" y="104" width="188" height="110" rx="10" fill="#fff8e1" stroke="#ef8f00" stroke-width="2"/>
+  <text x="550" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ef8f00">3. Plan</text>
+  <text x="550" y="150" text-anchor="middle" font-size="12" fill="#263238">0 to destroy</text>
+  <text x="550" y="168" text-anchor="middle" font-size="12" fill="#263238">review the changes</text>
+  <text x="550" y="202" text-anchor="middle" font-size="11" fill="#607d8b">Owner</text>
+  <line x1="646" y1="159" x2="668" y2="159" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="672" y="104" width="188" height="110" rx="10" fill="#e0f2f1" stroke="#00796b" stroke-width="2"/>
+  <text x="766" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#00796b">4. Apply</text>
+  <text x="766" y="150" text-anchor="middle" font-size="12" fill="#263238">VPC, ALB, ASG,</text>
+  <text x="766" y="168" text-anchor="middle" font-size="12" fill="#263238">DNS, certificate</text>
+  <text x="766" y="202" text-anchor="middle" font-size="11" fill="#607d8b">Owner</text>
+  <line x1="862" y1="159" x2="884" y2="159" stroke="#455a64" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="888" y="104" width="188" height="110" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="982" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#2e7d32">5. Verify</text>
+  <text x="982" y="150" text-anchor="middle" font-size="12" fill="#263238">targets healthy</text>
+  <text x="982" y="168" text-anchor="middle" font-size="12" fill="#263238">HTTPS answers</text>
+  <text x="982" y="202" text-anchor="middle" font-size="11" fill="#607d8b">Owner</text>
+  <text x="24" y="254" font-size="13" font-weight="700" fill="#455a64">CI, CHECKS ONLY</text>
+  <rect x="24" y="266" width="512" height="70" rx="10" fill="#f5f5f5" stroke="#78909c" stroke-width="2"/>
+  <text x="280" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#37474f">Bitbucket Pipelines</text>
+  <text x="280" y="312" text-anchor="middle" font-size="12" fill="#263238">validate, fmt, TFLint, secrets scan, Trivy, Infracost</text>
+  <rect x="564" y="266" width="512" height="70" rx="10" fill="#f5f5f5" stroke="#78909c" stroke-width="2"/>
+  <text x="820" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#37474f">GitHub Actions</text>
+  <text x="820" y="312" text-anchor="middle" font-size="12" fill="#263238">AWS sign-in test (OIDC), init without state, validate</text>
+</svg>

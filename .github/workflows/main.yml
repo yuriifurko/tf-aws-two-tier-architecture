@@ -105,9 +105,9 @@ jobs:
       - name: Terraform init
         id: tf_init
         run: |
-          terraform init --upgrade -backend=false
+          terraform -chdir=environment/dev init -upgrade -backend=false
 
       - name: Terraform validate
         id: tf_validate
         run: |
-          terraform validate
+          terraform -chdir=environment/dev validate

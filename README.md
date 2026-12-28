@@ -1,88 +1,93 @@
-AWS TWO-TIER-ARCHITECTURE
+AWS Two-Tier Architecture
 ===
 
-[![infracost](https://img.shields.io/endpoint?url=https://dashboard.api.infracost.io/shields/json/8723beef-8264-44c0-9e96-26b3d0f5f9c3/repos/c2bc1327-c4d7-485f-9c38-3e7312dfcb7d/branch/a72f35d6-693d-4acf-af6c-69885491cd0d/yuriyfRnD%252Ftf-aws-two-tier-architecture)](https://dashboard.infracost.io/org/yuriifurko/repos/c2bc1327-c4d7-485f-9c38-3e7312dfcb7d?tab=settings)
+> 🌐 A demo web application on AWS, built by Terraform: a public HTTPS load balancer in front, two web servers in private subnets behind it.
 
-## 🏠 Architecture
+## Contents
 
-![img](images/arch.drawio.png)
+- [Architecture](#architecture)
+- [Environments](#environments)
+- [Documentation](#documentation)
+- [Tech stack](#tech-stack)
+- [Security and audit](#security-and-audit)
+- [CI checks](#ci-checks)
+- [Repository structure](#repository-structure)
 
-### Infracost
+---
 
-[Sample](https://bitbucket.org/infracost/infracost-bitbucket-pipeline/src/master/)
+## Architecture
 
-```bash
-# generate
-infracost generate config --repo-path=. --template-path=infracost.yml.tmpl --out-file=infracost.yml
+![Two-tier architecture](docs/images/architecture.svg)
 
-# breakdown
-infracost breakdown --path . --usage-file=infracost.yml
-infracost breakdown --config-file=infracost.yml --format=table --out-file=infracost-base.table
-```
+### In one sentence
 
-### Terraform Cloud
+> 🌐 The user reaches only the **load balancer** over HTTPS; 🟩 the **web servers** have no public IP and reach the Internet through one NAT gateway.
 
-[Configuring Bitbucket Cloud Access](https://developer.hashicorp.com/terraform/cloud-docs/vcs/bitbucket-cloud)
+| | Component | What it is | Details |
+|:-:|---|---|---|
+| 🟦 | Network | VPC, 3 availability zones, public + private subnets, NAT gateway | [Services](environment/dev/README.md#services-and-toggles) |
+| 🟦 | Load balancer | Application Load Balancer, HTTPS, owner IP only | [Security groups](environment/dev/README.md#security-groups) |
+| 🟩 | Web servers | Auto Scaling group, 2 × Ubuntu + nginx | [Services](environment/dev/README.md#services-and-toggles) |
+| 🟧 | DNS, certificate | `two-tier.dev.awsworkshop.org`, ACM certificate | [Access](environment/dev/README.md#access) |
 
-### [Associating an email with your GPG key](https://docs.github.com/en/authentication/managing-commit-signature-verification/associating-an-email-with-your-gpg-key)
+---
 
-```bash
-export GPG_TTY=$(tty)
-gpg --list-secret-keys --keyid-format=long
+## Environments
 
-git config --global commit.gpgsign true
-git config --global gpg.program gpg
-git config --global user.signingkey <KEY_ID>
+| | Environment | Where | Status | README |
+|:-:|---|---|---|---|
+| 🧪 | `dev` | AWS dev account, us-east-1 | ⚪ not deployed | [environment/dev](environment/dev/README.md) |
 
-# export
-gpg --armor --export <KEY_ID>
-```
+---
 
-<!-- BEGIN_TF_DOCS -->
-## Requirements
+## Documentation
 
-| Name | Version |
-|------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.12.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | 5.45.0 |
-| <a name="requirement_http"></a> [http](#requirement\_http) | 3.4.2 |
-| <a name="requirement_local"></a> [local](#requirement\_local) | 2.5.1 |
-| <a name="requirement_random"></a> [random](#requirement\_random) | 3.6.0 |
-| <a name="requirement_tls"></a> [tls](#requirement\_tls) | 4.0.5 |
+| | Document | What is in it |
+|:-:|---|---|
+| 🧪 | [environment/dev/README.md](environment/dev/README.md) | Deploy, access, cost, destroy, Terraform reference |
+| 🗺️ | [docs/ROADMAP.md](docs/ROADMAP.md) | Tracker: tasks, bugs, owner decisions, security items |
+| 📝 | [CHANGELOG.md](CHANGELOG.md) | Every change |
+| 🤖 | [CLAUDE.md](CLAUDE.md) | Project rules, decisions, facts |
 
-## Providers
+---
 
-| Name | Version |
-|------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 5.45.0 |
-| <a name="provider_http"></a> [http](#provider\_http) | 3.4.2 |
+## Tech stack
 
-## Modules
+| | Layer | Tool |
+|:-:|---|---|
+| 🟪 | Infrastructure | Terraform `>= 1.12.0`, AWS provider, own modules in Bitbucket |
+| 🟩 | Servers | Ubuntu, nginx from user data |
+| 💰 | Cost estimate | [Infracost](https://www.infracost.io/): `infracost breakdown --config-file=infracost.yml` |
 
-| Name | Source | Version |
-|------|--------|---------|
-| <a name="module_alb"></a> [alb](#module\_alb) | git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-load-balancer.git | v1.0.0 |
-| <a name="module_data"></a> [data](#module\_data) | git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-data-sources.git | v1.0.0 |
-| <a name="module_ec2"></a> [ec2](#module\_ec2) | git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-ec2-service.git | v1.0.0 |
-| <a name="module_frontent_security_group"></a> [frontent\_security\_group](#module\_frontent\_security\_group) | git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-security-group.git | v1.0.0 |
-| <a name="module_route53"></a> [route53](#module\_route53) | git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-route53-records.git | v1.0.0 |
-| <a name="module_vpc"></a> [vpc](#module\_vpc) | git::ssh://yurii-furko@ssh.bitbucket.org/yuriyfRnD/tf-aws-vpc-network.git | v1.0.1 |
+---
 
-## Resources
+## Security and audit
 
-| Name | Type |
-|------|------|
-| [aws_availability_zones.available](https://registry.terraform.io/providers/hashicorp/aws/5.45.0/docs/data-sources/availability_zones) | data source |
-| [aws_route53_zone.main](https://registry.terraform.io/providers/hashicorp/aws/5.45.0/docs/data-sources/route53_zone) | data source |
-| [http_http.myip](https://registry.terraform.io/providers/hashicorp/http/3.4.2/docs/data-sources/http) | data source |
+| | Rule | How |
+|:-:|---|---|
+| 🔒 | **No account IDs or secrets in git** | `backend.hcl`, `terraform.tfvars` are git-ignored, templates `*.example` |
+| 🌐 | **One public entry** | Load balancer, HTTPS, owner IP only |
+| 🔑 | **No AWS keys in CI** | GitHub signs in with OIDC; Bitbucket has no AWS access |
+| ⚠️ | **Open items** | [docs/ROADMAP.md → Security](docs/ROADMAP.md#security) |
 
-## Inputs
+---
 
-| Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
-| <a name="input_instance_type"></a> [instance\_type](#input\_instance\_type) | n/a | `string` | `null` | no |
+## CI checks
 
-## Outputs
+| | Pipeline | What it does |
+|:-:|---|---|
+| 🟦 | `bitbucket-pipelines.yml` | validate, fmt, TFLint, secrets scan, Trivy; Infracost on `master` / `develop` |
+| ⬛ | `.github/workflows/main.yml` | AWS sign-in test, `init` without state, `validate` |
 
-No outputs.
-<!-- END_TF_DOCS -->
+CI never deploys. The Bitbucket checks locally (read-only): `scripts/validate.sh`.
+
+---
+
+## Repository structure
+
+| | Path | What it is |
+|:-:|---|---|
+| 🧪 | `environment/dev/` | Terraform of `dev` + its [README](environment/dev/README.md) |
+| 📄 | `docs/` | [ROADMAP](docs/ROADMAP.md), `images/*.svg` |
+| 🟨 | `scripts/validate.sh` | Local checks, same as Bitbucket CI |
+| 💰 | `infracost.yml`, `infracost.yml.tmpl` | Infracost settings |

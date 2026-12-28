@@ -33,6 +33,7 @@ Related repositories (Bitbucket): `tf-aws-data-sources`, `tf-aws-vpc-network`, `
 | 2026-12-28 | CI key for modules: access key of the Bitbucket **project**, read-only, secret `PRIVATE_SSH_KEY` on GitHub |
 | 2026-12-28 | Domain `dev.awsworkshop.org`; `dev.awsworkshop.info` is no longer used |
 | 2026-12-28 | The project is **not deployed**: code and CI checks only |
+| 2026-12-28 | Dependabot off: provider and module versions are updated by hand |
 
 ## Facts that must not be lost
 

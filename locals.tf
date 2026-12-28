@@ -1,7 +1,4 @@
 locals {
-  account_id = module.data.account_id
-  region     = module.data.region
-
   vpc_cidr = "10.0.0.0/16"
   azs      = slice(data.aws_availability_zones.available.names, 0, 3)
 

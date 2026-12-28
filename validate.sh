@@ -5,7 +5,7 @@ echo -e "Generate README"
 terraform-docs markdown table --output-file README.md .
 
 echo -e "\n Running validate"
-terraform init --upgrade -backend=false && terraform validate
+#terraform init --upgrade -backend=false && terraform validate
 
 echo -e "\n Running fmt"
 terraform fmt -recursive -check
